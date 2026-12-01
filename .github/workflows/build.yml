@@ -19,11 +19,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+- name: Setup Android SDK
+  uses: android-actions/setup-android@v3
 
+- name: Accept Android Licenses
+  run: yes | sdkmanager --licenses
       - name: Create Android project
         run: |
+
           mkdir -p app/src/main/assets app/src/main/java/com/arcadedark
           cp index.html app/src/main/assets/index.html
 
